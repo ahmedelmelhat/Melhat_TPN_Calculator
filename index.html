@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Melhat TPN Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#004c99">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Melhat TPN Calculator</h1>
+      <p>Neonatal Total Parenteral Nutrition</p>
+    </header>
+
+    <div class="card">
+      <h2 class="card-title">
+        <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-4 4-7 8-7s8 3 8 7"/></svg></span> Patient Information
+      </h2>
+      <form id="tpnForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="weight">Weight (kg)</label>
+            <input type="number" id="weight" class="form-control" step="0.01" min="0.1" inputmode="decimal" required>
+          </div>
+          <div class="form-group">
+            <label for="tfi">TFI (ml/kg/d)</label>
+            <input type="number" id="tfi" class="form-control" step="0.1" min="0" inputmode="decimal" required>
+          </div>
+          <div class="form-group">
+            <label for="feeding">Feeding (ml/d)</label>
+            <input type="number" id="feeding" class="form-control" step="0.1" min="0" inputmode="decimal">
+          </div>
+          <div class="form-group">
+            <label for="milkType">Milk Type</label>
+            <select id="milkType" class="form-control">
+              <option value="0">None</option>
+              <option value="0.68">EBM</option>
+              <option value="0.67">20 Kcal</option>
+              <option value="0.73">22 Kcal</option>
+              <option value="0.8">24 Kcal</option>
+              <option value="0.83">25 Kcal</option>
+              <option value="0.9">27 Kcal</option>
+              <option value="0.93">28 Kcal</option>
+              <option value="1.0">30 Kcal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="medications">Medications (ml/d)</label>
+            <input type="number" id="medications" class="form-control" step="0.1" min="0" inputmode="decimal">
+          </div>
+          <div class="form-group">
+            <label for="others">Other (ml/d)</label>
+            <input type="number" id="others" class="form-control" step="0.1" min="0" inputmode="decimal">
+          </div>
+          <div class="form-group">
+            <label for="lineType">Line Type</label>
+            <select id="lineType" class="form-control">
+              <option value="peripheral-venous">Peripheral Venous</option>
+              <option value="peripheral-arterial">Peripheral Arterial</option>
+              <option value="uac">UAC</option>
+              <option value="uvc">UVC</option>
+              <option value="picc">PICC</option>
+              <option value="others">Others</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="collapsible-header" style="margin-top:14px">
+          <span><span class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6v5l4 11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2l4-11V3"/><path d="M9 3h6"/></svg></span> TPN Components</span>
+          <span class="chevron"><span class="icon"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></span>
+        </button>
+        <div class="collapsible-content">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="lipids">Lipids (g/kg/d)</label>
+              <input type="number" id="lipids" class="form-control" step="0.01" min="0" inputmode="decimal">
+            </div>
+            <div class="form-group">
+              <label for="lipidConcentration">Lipid Concentration</label>
+              <select id="lipidConcentration" class="form-control">
+                <option value="0.1">10%</option>
+                <option value="0.2" selected>20%</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="aminoAcids">Amino Acids (g/kg/d)</label>
+              <input type="number" id="aminoAcids" class="form-control" step="0.01" min="0" inputmode="decimal">
+            </div>
+            <div class="form-group">
+              <label for="aminoAcidConcentration">AA Concentration</label>
+              <select id="aminoAcidConcentration" class="form-control">
+                <option value="0.1">10%</option>
+                <option value="0.2" selected>20%</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="nacl">NaCl 20% (mmol Na/kg/d)</label>
+              <input type="number" id="nacl" class="form-control" step="0.01" min="0" inputmode="decimal">
+            </div>
+            <div class="form-group">
+              <label for="kcl">K Acetate (mmol K/kg/d)</label>
+              <input type="number" id="kcl" class="form-control" step="0.01" min="0" inputmode="decimal">
+            </div>
+            <div class="form-group">
+              <label for="caGluconate">Ca Gluconate 10% (mmol Ca/kg/d)</label>
+              <input type="number" id="caGluconate" class="form-control" step="0.01" min="0" inputmode="decimal">
+            </div>
+            <div class="form-group">
+              <label for="mgso4">MgSO4 50% (mmol Mg/kg/d)</label>
+              <input type="number" id="mgso4" class="form-control" step="0.01" min="0" inputmode="decimal">
+            </div>
+            <div class="form-group">
+              <label for="glucosePo4">Na Glycerophosphate (mmol P/kg/d)</label>
+              <input type="number" id="glucosePo4" class="form-control" step="0.01" min="0" inputmode="decimal">
+            </div>
+            <div class="form-group">
+              <label for="gir">GIR (mg/kg/min)</label>
+              <input type="number" id="gir" class="form-control" step="0.01" min="0" inputmode="decimal">
+            </div>
+            <div class="form-group">
+              <label for="dextroseConcentration1">Dextrose Conc 1</label>
+              <select id="dextroseConcentration1" class="form-control">
+                <option value="0.05">D5W (5%)</option>
+                <option value="0.1" selected>D10W (10%)</option>
+                <option value="0.25">D25W (25%)</option>
+                <option value="0.5">D50W (50%)</option>
+                <option value="0">Distilled Water</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dextroseConcentration2">Dextrose Conc 2</label>
+              <select id="dextroseConcentration2" class="form-control">
+                <option value="0.05">D5W (5%)</option>
+                <option value="0.1">D10W (10%)</option>
+                <option value="0.25" selected>D25W (25%)</option>
+                <option value="0.5">D50W (50%)</option>
+                <option value="0">Distilled Water</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="traceElements">Peditrace (fixed 1 ml/kg/d)</label>
+              <input type="number" id="traceElements" class="form-control" step="0.01" min="0" value="1" disabled>
+              <div class="max-dose-note">Fixed dose: 1 ml/kg/d, max 5 ml/d</div>
+            </div>
+            <div class="form-group">
+              <label for="heparin">Heparin (unit/ml final bag)</label>
+              <input type="number" id="heparin" class="form-control" step="0.01" min="0" inputmode="decimal">
+              <div class="max-dose-note">Range: 0.5-1 unit/ml. Stock: 1000 units/ml</div>
+            </div>
+            <div class="form-group full-width checkbox-group">
+              <input type="checkbox" id="overfillEnabled" checked>
+              <label for="overfillEnabled">Enable Overfill</label>
+            </div>
+            <div class="form-group">
+              <label for="overfillFactor">Overfill Factor</label>
+              <input type="number" id="overfillFactor" class="form-control" step="0.01" min="1" value="1.5">
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn"><span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 10h8"/><path d="M8 14h4"/><path d="M8 18h4"/><circle cx="16" cy="14" r="1"/><circle cx="16" cy="18" r="1"/></svg></span> Calculate</button>
+          <button type="button" class="btn btn-outline" id="resetBtn"><span class="icon"><svg viewBox="0 0 24 24"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span> Reset</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="resultsContainer" class="results-container">
+      <div class="card">
+        <h2 class="card-title">
+          <span class="icon"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg></span> Results
+        </h2>
+
+        <div class="tabs">
+          <div class="tab active" data-tab="summary">Summary</div>
+          <div class="tab" data-tab="bag1">Bag 1</div>
+          <div class="tab" data-tab="bag2">Bag 2</div>
+          <div class="tab" data-tab="calories">Calories</div>
+          <div class="tab" data-tab="guidelines">Guidelines</div>
+        </div>
+
+        <div id="summary" class="tab-content active">
+          <div class="results-grid">
+            <div class="result-item">
+              <div class="result-label">TPN Volume</div>
+              <div class="result-value"><span id="totalTpnVolume">0</span><span class="result-unit">ml/d</span></div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Total Calories</div>
+              <div class="result-value"><span id="totalCalories">0</span><span class="result-unit">kcal/d</span></div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Calories/kg</div>
+              <div class="result-value"><span id="caloriesPerKg">0</span><span class="result-unit">kcal/kg/d</span></div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Non-protein:Protein</div>
+              <div class="result-value"><span id="nonProteinRatio">0</span></div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Ca/P Ratio</div>
+              <div class="result-value"><span id="caPRatio">0</span></div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Ca/P Solubility</div>
+              <div class="result-value"><span id="caPSolubility">0</span><span class="result-unit">mmol/kg/d</span></div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Osmolarity</div>
+              <div class="result-value"><span id="osmolarity">0</span><span class="result-unit">mOsm/L</span></div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Nitrogen</div>
+              <div class="result-value"><span id="nitrogenAmount">0</span><span class="result-unit">g</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="bag1" class="tab-content">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr><th>Component</th><th>Dose</th><th>Volume</th><th>Rate</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Smof Lipids</td>
+                  <td><span id="smofLipidsDose">0</span> g/kg/d</td>
+                  <td><span id="smofLipidsVolume">0</span> ml/d</td>
+                  <td rowspan="2"><span id="bag1Rate">0</span> ml/hr</td>
+                </tr>
+                <tr>
+                  <td>Vitalipid N Infant</td>
+                  <td><span id="vitalipidsDose">4</span> ml/kg/d</td>
+                  <td><span id="vitalipidsVolume">0</span> ml/d</td>
+                </tr>
+                <tr>
+                  <td><strong>Total Bag 1</strong></td>
+                  <td>-</td>
+                  <td><strong><span id="bag1TotalVolume">0</span> ml/d</strong></td>
+                  <td>-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="bag2" class="tab-content">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr><th>Component</th><th>Dose</th><th>Volume</th><th>Prep Volume</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Amino Acids</td>
+                  <td><span id="aminoAcidsDose">0</span> g/kg/d</td>
+                  <td><span id="aminoAcidsVolume">0</span> ml/d</td>
+                  <td><span id="aminoAcidsPrepVolume">0</span> ml/d</td>
+                </tr>
+                <tr>
+                  <td>NaCl 20%</td>
+                  <td><span id="naclDose">0</span> mmol/kg/d</td>
+                  <td><span id="naclVolume">0</span> ml/d</td>
+                  <td><span id="naclPrepVolume">0</span> ml/d</td>
+                </tr>
+                <tr>
+                  <td>K Acetate</td>
+                  <td><span id="kclDose">0</span> mmol/kg/d</td>
+                  <td><span id="kclVolume">0</span> ml/d</td>
+                  <td><span id="kclPrepVolume">0</span> ml/d</td>
+                </tr>
+                <tr>
+                  <td>Ca Gluconate 10%</td>
+                  <td><span id="caGluconateDose">0</span> mmol/kg/d</td>
+                  <td><span id="caGluconateVolume">0</span> ml/d</td>
+                  <td><span id="caGluconatePrepVolume">0</span> ml/d</td>
+                </tr>
+                <tr>
+                  <td>MgSO4 50%</td>
+                  <td><span id="mgso4Dose">0</span> mmol/kg/d</td>
+                  <td><span id="mgso4Volume">0</span> ml/d</td>
+                  <td><span id="mgso4PrepVolume">0</span> ml/d</td>
+                </tr>
+                <tr>
+                  <td>Na Glycerophosphate</td>
+                  <td><span id="glucosePo4Dose">0</span> mmol/kg/d</td>
+                  <td><span id="glucosePo4Volume">0</span> ml/d</td>
+                  <td><span id="glucosePo4PrepVolume">0</span> ml/d</td>
+                </tr>
+                <tr>
+                  <td>Soluvit</td>
+                  <td><span id="soluvitDose">1</span> ml/kg/d</td>
+                  <td><span id="soluvitVolume">0</span> ml/d</td>
+                  <td><span id="soluvitPrepVolume">0</span> ml/d</td>
+                </tr>
+                <tr>
+                  <td>Peditrace</td>
+                  <td><span id="traceElementsDose">1</span> ml/kg/d</td>
+                  <td><span id="traceElementsVolume">0</span> ml/d</td>
+                  <td><span id="traceElementsPrepVolume">0</span> ml/d</td>
+                </tr>
+                <tr>
+                  <td>Heparin</td>
+                  <td><span id="heparinDose">0</span> units</td>
+                  <td><span id="heparinVolume">0</span> ml/d</td>
+                  <td><span id="heparinPrepVolume">0</span> ml/d</td>
+                </tr>
+                <tr>
+                  <td>Dextrose 1</td>
+                  <td>-</td>
+                  <td><span id="dextrose1Volume">0</span> (<span id="dextrose1Type">D10W</span>)</td>
+                  <td><span id="dextrose1PrepVolume">0</span> ml/d</td>
+                </tr>
+                <tr>
+                  <td>Dextrose 2</td>
+                  <td>-</td>
+                  <td><span id="dextrose2Volume">0</span> (<span id="dextrose2Type">D25W</span>)</td>
+                  <td><span id="dextrose2PrepVolume">0</span> ml/d</td>
+                </tr>
+                <tr>
+                  <td><strong>Total Bag 2</strong></td>
+                  <td>-</td>
+                  <td><strong><span id="bag2TotalVolume">0</span> ml/d</strong></td>
+                  <td><strong><span id="bag2PrepVolume">0</span> ml/d</strong></td>
+                </tr>
+                <tr>
+                  <td>Glucose Conc</td>
+                  <td>-</td>
+                  <td><span id="glucoseConcentration">0</span>%</td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td>Infusion Rate</td>
+                  <td>-</td>
+                  <td><span id="bag2Rate">0</span> ml/hr</td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td>GIR</td>
+                  <td>-</td>
+                  <td><span id="girValue">0</span> mg/kg/min</td>
+                  <td>-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="overfill-note" id="overfillNote">Note: Preparation volumes include 50% overfill, except trace elements</div>
+        </div>
+
+        <div id="calories" class="tab-content">
+          <div class="results-grid">
+            <div class="result-item">
+              <div class="result-label">Lipid Calories</div>
+              <div class="result-value"><span id="lipidCalories">0</span><span class="result-unit">kcal/d</span></div>
+              <div class="result-label" style="margin-top:4px"><span id="lipidCaloriesPercent">0</span>% of total</div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Amino Acid Calories</div>
+              <div class="result-value"><span id="aminoAcidCalories">0</span><span class="result-unit">kcal/d</span></div>
+              <div class="result-label" style="margin-top:4px"><span id="aminoAcidCaloriesPercent">0</span>% of total</div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Dextrose Calories</div>
+              <div class="result-value"><span id="dextroseCalories">0</span><span class="result-unit">kcal/d</span></div>
+              <div class="result-label" style="margin-top:4px"><span id="dextroseCaloriesPercent">0</span>% of total</div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Total TPN Calories</div>
+              <div class="result-value"><span id="totalTpnCalories">0</span><span class="result-unit">kcal/d</span></div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Feeding Calories</div>
+              <div class="result-value"><span id="feedingCalories">0</span><span class="result-unit">kcal/d</span></div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Total (TPN + Feeding)</div>
+              <div class="result-value"><span id="totalAllCalories">0</span><span class="result-unit">kcal/d</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="guidelines" class="tab-content">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr><th>Parameter</th><th>Early Days</th><th>Stable/Growing</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Energy (kcal/kg/d)</td><td>40-60</td><td>75-120</td></tr>
+                <tr><td>Glucose (g/kg/d)</td><td>6-9</td><td>9-16</td></tr>
+                <tr><td>Amino Acids (g/kg/d)</td><td>1.5-2</td><td>3-4</td></tr>
+                <tr><td>Fat (g/kg/d)</td><td>1-2</td><td>3-4</td></tr>
+                <tr><td>Na (mmol/kg/d)</td><td>2-3</td><td>3-5</td></tr>
+                <tr><td>K (mmol/kg/d)</td><td>1-2</td><td>2-4</td></tr>
+                <tr><td>Ca (mmol/kg/d)</td><td>2.5</td><td>5</td></tr>
+                <tr><td>P (mmol/kg/d)</td><td>1.0</td><td>2.0</td></tr>
+                <tr><td>Mg (mmol/kg/d)</td><td>0.25</td><td>0.5</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn" id="exportBtn"><span class="icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span> Export</button>
+          <button type="button" class="btn btn-outline" id="newCalculationBtn"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span> New</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      Melhat Neonatal TPN Calculator v1.0 &bull; For healthcare professionals only
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
